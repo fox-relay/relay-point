@@ -45,6 +45,37 @@ Example release record (replace every example value with verified release inform
 
 `id`, `romName` and `codename` are required for a release card. The other fields populate the release details and can be expanded as the OTA metadata contract is implemented. Never publish placeholder URLs, invented changelogs, or hashes that have not been calculated from the actual package.
 
+### ROMs, modules and apps
+
+Besides ROM builds, the catalogue can list **modules** and **apps**. Two optional fields control this:
+
+| Field | Values | Default | Meaning |
+| --- | --- | --- | --- |
+| `type` | `"rom"`, `"module"`, `"app"` | `"rom"` | What the entry is. Modules and apps show a type badge, and "ROMs / Modules / Apps" filter buttons appear once more than one type is published. |
+| `updateMode` | `"updatable"`, `"forget"` | `"updatable"` | What happens to older releases of the same project once a newer one is published (see below). |
+
+For modules and apps, use `name` instead of `romName` (either works), and `codename` is optional because they are often not tied to one device. `androidVersion` and `variant` are optional too.
+
+**Updating an entry.** Releases that belong together form a *series*. By default a series is the same `type` + name + `codename` + `androidVersion` + `variant`. To group entries differently (for example a module that spans several Android versions), give them the same `series` string. To publish an update, **add a new object** with a newer `buildDate` and leave the old one in the file. The site shows only the newest one as the card, and what happens to the rest depends on `updateMode` of the newest entry:
+
+- `"updatable"` — older releases stay available under **Earlier Versions** in the details popup, each with its own download link.
+- `"forget"` — older releases are hidden completely. Use this when old builds should no longer be offered (for example a hotfix that replaces a broken build).
+
+This works the same way for ROMs, modules and apps. Example module entry:
+
+```json
+{
+  "id": "my-module-1-2-0",
+  "type": "module",
+  "updateMode": "updatable",
+  "name": "Module name",
+  "version": "1.2.0",
+  "buildDate": "2026-12-08",
+  "description": "What the module does.",
+  "downloadUrl": "https://downloads.example.org/my-module-1.2.0.zip"
+}
+```
+
 ## Deploy with Vercel
 
 This repository is configured for Vercel in [`vercel.json`](./vercel.json). Vercel installs the Node dependencies, runs `npm run build`, and serves the generated `_site/` directory.

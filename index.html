@@ -385,6 +385,12 @@
           <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Notes</h3>
           <p id="modal-notes" class="text-sm text-zinc-300 bg-void border border-border rounded-xl p-4 leading-relaxed"></p>
         </div>
+
+        <!-- Earlier versions (only for "updatable" entries that have older releases) -->
+        <div id="modal-history-section" class="hidden">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Earlier Versions</h3>
+          <ul id="modal-history" class="divide-y divide-border text-sm text-zinc-300 bg-void border border-border rounded-xl"></ul>
+        </div>
       </div>
 
       <!-- Footer Actions -->
@@ -414,6 +420,59 @@
       return String(value ?? '').replace(/[&<>"']/g, (char) => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
       })[char]);
+    }
+
+    // ---- Release model -------------------------------------------------
+    // type:       "rom" (default) | "module" | "app"
+    // updateMode: "updatable" (default) keeps older versions listed under the newest one
+    //             "forget" shows only the newest version and drops older ones
+    // Entries that belong together are grouped into a series: either an explicit
+    // `series` string, or type + name + codename + Android version + variant.
+    const TYPE_LABELS = { rom: 'ROM', module: 'Module', app: 'App' };
+    const TYPE_FILTER_LABELS = { rom: 'ROMs', module: 'Modules', app: 'Apps' };
+
+    const postType = (post) => (Object.prototype.hasOwnProperty.call(TYPE_LABELS, post.type) ? post.type : 'rom');
+    const postName = (post) => String(post.name || post.romName || '');
+
+    function isValidPost(post) {
+      if (!post || typeof post !== 'object' || !post.id || !postName(post)) return false;
+      // ROMs are tied to a device; modules and apps may be device-independent
+      return postType(post) !== 'rom' || Boolean(post.codename);
+    }
+
+    function seriesKey(post) {
+      if (post.series) return String(post.series).toLowerCase();
+      return [postType(post), postName(post), post.codename || '', post.androidVersion || '', post.variant || '']
+        .join('|').toLowerCase();
+    }
+
+    function buildEntries(rawPosts) {
+      const groups = new Map();
+      rawPosts.forEach((post, index) => {
+        const key = seriesKey(post);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push({ post, index });
+      });
+      const byNewest = (a, b) =>
+        String(b.post.buildDate || '').localeCompare(String(a.post.buildDate || '')) || b.index - a.index;
+      return [...groups.values()]
+        .map((items) => {
+          items.sort(byNewest);
+          const [latest, ...older] = items;
+          const forget = latest.post.updateMode === 'forget';
+          return { ...latest.post, _order: latest, _history: forget ? [] : older.map((item) => item.post) };
+        })
+        .sort((a, b) => byNewest(a._order, b._order))
+        .map(({ _order, ...entry }) => entry);
+    }
+
+    function safeHttpsUrl(value) {
+      try {
+        const parsed = new URL(value || '');
+        return parsed.protocol === 'https:' ? parsed.href : '';
+      } catch (_) {
+        return '';
+      }
     }
 
     function setEmptyState(title, description) {
@@ -446,8 +505,9 @@
       const query = searchQuery.trim().toLowerCase();
       const filtered = posts.filter((post) => {
         const matchesDevice = selectedDevice === 'all' || post.codename === selectedDevice;
-        const matchesTag = selectedTag === 'all' || post.androidVersion === selectedTag || post.variant === selectedTag;
-        const searchable = [post.romName, post.version, post.codename, post.deviceLabel, post.summary]
+        const matchesTag = selectedTag === 'all'
+          || (selectedTag.startsWith('type:') ? postType(post) === selectedTag.slice(5) : (post.androidVersion === selectedTag || post.variant === selectedTag));
+        const searchable = [postName(post), TYPE_LABELS[postType(post)], post.version, post.codename, post.deviceLabel, post.summary, post.description]
           .filter(Boolean).join(' ').toLowerCase();
         return matchesDevice && matchesTag && (!query || searchable.includes(query));
       });
@@ -467,25 +527,26 @@
 
       emptyState.classList.add('hidden');
       feed.innerHTML = filtered.map((post, index) => `
-        <article data-post-id="${escapeHtml(post.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(post.romName)} ${escapeHtml(post.version)} release details"
+        <article data-post-id="${escapeHtml(post.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(postName(post))} ${escapeHtml(post.version)} release details"
                  style="--stagger-index: ${index};" class="group rounded-2xl card-clean p-5 flex flex-col justify-between cursor-pointer">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-lg text-[11px] font-mono accent-pill">${escapeHtml(post.codename)}</span>
-                <span class="px-2 py-0.5 rounded-lg text-[11px] font-mono bg-void text-zinc-300 border border-border">${escapeHtml(post.androidVersion)}</span>
-                <span class="px-2 py-0.5 rounded-lg text-[11px] font-mono bg-void text-zinc-400 border border-border">${escapeHtml(post.variant)}</span>
+                ${postType(post) !== 'rom' ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-mono bg-void text-zinc-200 border border-border">${escapeHtml(TYPE_LABELS[postType(post)])}</span>` : ''}
+                ${post.codename ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-mono accent-pill">${escapeHtml(post.codename)}</span>` : ''}
+                ${post.androidVersion ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-mono bg-void text-zinc-300 border border-border">${escapeHtml(post.androidVersion)}</span>` : ''}
+                ${post.variant ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-mono bg-void text-zinc-400 border border-border">${escapeHtml(post.variant)}</span>` : ''}
               </div>
               <span class="text-[11px] font-mono text-zinc-500 shrink-0">${escapeHtml(post.buildDate)}</span>
             </div>
             <div class="flex items-baseline justify-between gap-2 mb-2">
-              <h2 class="text-base sm:text-lg font-bold text-white">${escapeHtml(post.romName)}</h2>
+              <h2 class="text-base sm:text-lg font-bold text-white">${escapeHtml(postName(post))}</h2>
               <span class="text-xs font-mono text-zinc-400 shrink-0">${escapeHtml(post.version)}</span>
             </div>
             <p class="text-xs sm:text-sm text-zinc-400 line-clamp-2 leading-relaxed">${escapeHtml(post.summary || post.description || '')}</p>
           </div>
           <div class="mt-4 pt-3 border-t border-border flex items-center justify-between text-xs font-mono text-zinc-400">
-            <span>${escapeHtml(post.deviceLabel || post.codename)}</span>
+            <span>${escapeHtml(post.deviceLabel || post.codename || 'Any device')}${post._history.length ? ` · ${post._history.length} earlier` : ''}</span>
             <span class="text-zinc-200 group-hover:translate-x-0.5 transition-transform">Release details →</span>
           </div>
         </article>
@@ -512,13 +573,17 @@
       const androidVersions = [...new Set(posts.map((post) => post.androidVersion).filter(Boolean))]
         .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
       const variants = [...new Set(posts.map((post) => post.variant).filter(Boolean))].sort();
-      const tags = [...androidVersions, ...variants];
+      // Type pills (ROMs / Modules / Apps) only appear when more than one kind is published
+      const presentTypes = Object.keys(TYPE_LABELS).filter((type) => posts.some((post) => postType(post) === type));
+      const typeTags = presentTypes.length > 1 ? presentTypes.map((type) => `type:${type}`) : [];
+      const tags = [...typeTags, ...androidVersions, ...variants];
+      const tagLabel = (tag) => (tag === 'all' ? 'All' : tag.startsWith('type:') ? TYPE_FILTER_LABELS[tag.slice(5)] : tag);
       if (selectedTag !== 'all' && !tags.includes(selectedTag)) selectedTag = 'all';
       const pillClass = (active) => active
         ? 'filter-pill px-3 py-1.5 rounded-xl text-xs font-mono accent-pill cursor-pointer'
         : 'filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer';
       container.innerHTML = ['all', ...tags].map((tag) =>
-        `<button type="button" data-filter="${escapeHtml(tag)}" class="${pillClass(tag === selectedTag)}">${tag === 'all' ? 'All' : escapeHtml(tag)}</button>`
+        `<button type="button" data-filter="${escapeHtml(tag)}" class="${pillClass(tag === selectedTag)}">${escapeHtml(tagLabel(tag))}</button>`
       ).join('');
     }
 
@@ -594,11 +659,13 @@
       const post = posts.find((item) => item.id === postId);
       if (!post) return;
       activePostId = post.id;
-      $('modal-badges').innerHTML = `
-        <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono accent-pill">${escapeHtml(post.codename)}${post.deviceLabel && post.deviceLabel !== post.codename ? ` (${escapeHtml(post.deviceLabel)})` : ''}</span>
-        <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono bg-void text-zinc-300 border border-border">${escapeHtml(post.androidVersion)}</span>
-        <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono bg-void text-zinc-300 border border-border">${escapeHtml(post.variant)}</span>`;
-      $('modal-title').textContent = `${post.romName} ${post.version}`;
+      $('modal-badges').innerHTML = [
+        postType(post) !== 'rom' ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-mono bg-void text-zinc-200 border border-border">${escapeHtml(TYPE_LABELS[postType(post)])}</span>` : '',
+        post.codename ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-mono accent-pill">${escapeHtml(post.codename)}${post.deviceLabel && post.deviceLabel !== post.codename ? ` (${escapeHtml(post.deviceLabel)})` : ''}</span>` : '',
+        post.androidVersion ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-mono bg-void text-zinc-300 border border-border">${escapeHtml(post.androidVersion)}</span>` : '',
+        post.variant ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-mono bg-void text-zinc-300 border border-border">${escapeHtml(post.variant)}</span>` : ''
+      ].join('');
+      $('modal-title').textContent = `${postName(post)} ${post.version || ''}`.trim();
       $('modal-meta').textContent = `Published ${post.buildDate} · by fiyuu`;
       $('modal-description').textContent = post.description || post.summary || 'No description provided.';
       $('modal-changelog').innerHTML = (Array.isArray(post.changelog) ? post.changelog : [])
@@ -607,12 +674,18 @@
         $('modal-changelog').innerHTML = '<li>Changelog not provided.</li>';
       }
       $('modal-notes').textContent = post.notes || 'Refer to the release thread for installation instructions.';
+      const historySection = $('modal-history-section');
+      const history = Array.isArray(post._history) ? post._history : [];
+      historySection.classList.toggle('hidden', history.length === 0);
+      $('modal-history').innerHTML = history.map((older) => {
+        const olderUrl = safeHttpsUrl(older.downloadUrl);
+        const label = `${escapeHtml(older.version || 'Earlier build')}${older.buildDate ? ` <span class="text-zinc-500 font-mono text-xs">· ${escapeHtml(older.buildDate)}</span>` : ''}`;
+        return `<li class="flex items-center justify-between gap-3 px-4 py-2.5"><span>${label}</span>${olderUrl
+          ? `<a href="${escapeHtml(olderUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-zinc-200 hover:underline shrink-0">Download</a>`
+          : ''}</li>`;
+      }).join('');
       const download = $('modal-download-btn');
-      let safeDownloadUrl = '';
-      try {
-        const parsedUrl = new URL(post.downloadUrl || '');
-        if (parsedUrl.protocol === 'https:') safeDownloadUrl = parsedUrl.href;
-      } catch (_) {}
+      const safeDownloadUrl = safeHttpsUrl(post.downloadUrl);
       download.href = safeDownloadUrl || '#';
       download.classList.toggle('opacity-50', !safeDownloadUrl);
       download.setAttribute('aria-disabled', String(!safeDownloadUrl));
@@ -626,7 +699,7 @@
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         if (!Array.isArray(data)) throw new Error('The release index must be a JSON array.');
-        posts = data.filter((post) => post && typeof post === 'object' && post.id && post.romName && post.codename);
+        posts = buildEntries(data.filter(isValidPost));
         loadFailed = false;
       } catch (error) {
         console.error('Fox Relay release index:', error);
