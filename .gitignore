@@ -1,0 +1,5 @@
+node_modules/
+_site/
+assets/tailwind.css
+.vercel/
+.DS_Store
