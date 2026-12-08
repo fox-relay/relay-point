@@ -240,9 +240,11 @@
     <section class="hero-animate mb-8 rounded-2xl bg-surface border border-border overflow-hidden">
       <!-- Customizable Header Banner Slot -->
       <div id="hero-banner" class="relative h-36 sm:h-48 w-full default-banner-bg border-b border-border overflow-hidden group">
-      <div id="hero-banner" class="relative h-40 sm:h-56 w-full default-banner-bg border-b border-border overflow-hidden group">
-        <img id="hero-banner-img" src="./assets/banner.jpg" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-[1.02] is-visible" style="object-position: center 42%;" />        <div id="hero-banner-pattern" class="absolute inset-0 opacity-15"
+        <img id="hero-banner-img" src="" alt="Header Banner" class="hidden w-full h-full object-cover group-hover:scale-[1.02]" />
+        <!-- Subtle geometric grid overlay when no custom image is set -->
+        <div id="hero-banner-pattern" class="absolute inset-0 opacity-15"
              style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.2) 1px, transparent 0); background-size: 20px 20px;"></div>
+
         <div class="absolute right-4 top-4 px-3 py-1.5 rounded-xl bg-black/50 border border-white/10 backdrop-blur-md text-[11px] font-mono text-zinc-300">
           ayaya
         </div>
