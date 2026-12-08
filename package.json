@@ -1,0 +1,16 @@
+{
+  "name": "relay-point",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fox Relay public Android ROM release hub",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.cjs -i ./src/tailwind.css -o ./assets/tailwind.css --minify",
+    "build": "npm run build:css && node ./scripts/build.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fox Relay — Android ROM Releases</title>
+  <meta name="description" content="Fox Relay is an independent Android ROM release hub. Browse builds, changelogs and downloads maintained by fiyuu." />
+  <meta name="theme-color" content="#030306" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fox Relay — Android ROM Releases" />
+  <meta property="og:description" content="Independent Android ROM builds, release notes and downloads maintained by fiyuu." />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/366329240?v=4" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./assets/tailwind.css" />
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       NOCTURNE PALETTE (Muted, understated violet-gray on pitch black)
+       ===================================================================== */
+    :root {
+      --bg-void: #030306;
+      --bg-surface: #09080e;
+      --bg-card: #0f0d16;
+      --border-color: #1c1929;
+      --text-main: #edeaf6;
+      --text-muted: #938fa3;
+      --accent-primary: #9376b8;
+      --accent-secondary: #7a5ea1;
+      --accent-soft: rgba(147, 118, 184, 0.11);
+      --accent-border: rgba(147, 118, 184, 0.28);
+      --banner-grad: radial-gradient(circle at 80% 20%, rgba(147, 118, 184, 0.14), transparent 55%),
+                     radial-gradient(circle at 20% 80%, rgba(107, 94, 158, 0.11), transparent 50%),
+                     linear-gradient(135deg, #050409 0%, #0d0a16 100%);
+      --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      transition:
+        background-color 0.45s var(--ease-fluid),
+        color 0.45s var(--ease-fluid);
+    }
+
+    /* Smooth transitions across all surfaces, controls, links, and media */
+    header,
+    section,
+    footer,
+    input,
+    select,
+    textarea,
+    button,
+    a,
+    img,
+    span,
+    div {
+      transition:
+        background-color 0.4s var(--ease-fluid),
+        border-color 0.4s var(--ease-fluid),
+        color 0.35s var(--ease-fluid),
+        box-shadow 0.4s var(--ease-fluid),
+        transform 0.38s var(--ease-fluid),
+        opacity 0.38s var(--ease-fluid),
+        filter 0.35s var(--ease-fluid);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-void);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 9999px;
+      transition: background-color 0.3s var(--ease-fluid);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-border);
+    }
+
+    .accent-pill {
+      background-color: var(--accent-soft);
+      color: #c2b2d8;
+      border: 1px solid var(--accent-border);
+    }
+
+    .accent-btn {
+      background-color: var(--accent-primary);
+      color: #08070d;
+      box-shadow: 0 6px 20px -10px rgba(147, 118, 184, 0.45);
+    }
+    .accent-btn:hover {
+      background-color: #a386c7;
+      transform: translateY(-1.5px);
+      box-shadow: 0 10px 26px -8px rgba(147, 118, 184, 0.55);
+    }
+    .accent-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .default-banner-bg {
+      background: var(--banner-grad);
+    }
+
+    /* Smooth Banner Image Crossfade */
+    #hero-banner-img {
+      opacity: 0;
+      transition:
+        opacity 0.55s var(--ease-fluid),
+        transform 0.75s var(--ease-fluid);
+    }
+    #hero-banner-img.is-visible {
+      opacity: 1;
+    }
+
+    /* Staggered Entrance Animations */
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.988);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .hero-animate {
+      animation: fadeSlideUp 0.65s var(--ease-fluid) both;
+    }
+
+    .card-clean {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      animation: fadeSlideUp 0.55s var(--ease-fluid) backwards;
+      animation-delay: calc(var(--stagger-index, 0) * 55ms);
+      will-change: transform, opacity;
+    }
+    .card-clean:hover {
+      border-color: var(--accent-border);
+      background-color: #13101c;
+      transform: translateY(-3px);
+      box-shadow:
+        0 18px 36px -20px rgba(0, 0, 0, 0.9),
+        0 10px 26px -16px rgba(147, 118, 184, 0.18);
+    }
+    .card-clean:active {
+      transform: translateY(-1px) scale(0.992);
+    }
+
+    /* Smooth Feed Transition on Filter / Search */
+    #release-feed.is-updating {
+      opacity: 0.35;
+      transform: translateY(4px);
+    }
+
+    /* Smooth Modal Backdrop & Panel Animations */
+    .modal-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 0.35s var(--ease-fluid),
+        visibility 0.35s var(--ease-fluid);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      opacity: 0;
+      transform: translateY(16px) scale(0.968);
+      transition:
+        opacity 0.38s var(--ease-spring),
+        transform 0.4s var(--ease-spring),
+        background-color 0.38s var(--ease-fluid),
+        border-color 0.38s var(--ease-fluid);
+    }
+    .modal-backdrop.is-open .modal-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-void backdrop-blur-md border-b border-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#" onclick="resetFilters(event)" class="flex items-center gap-3 group min-w-0">
+        <img src="https://avatars.githubusercontent.com/kitsunee02"
+             onerror="this.onerror=null;this.src='https://placehold.co/80x80/111115/ef4444?text=K02';"
+             alt="kitsunee02"
+             class="w-8 h-8 rounded-xl object-cover border border-border shrink-0" />
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <span class="font-mono font-semibold text-sm sm:text-base tracking-tight text-white">fox-relay</span>
+          </div>
+          <p class="text-[11px] font-mono text-zinc-400 truncate">independent Android projects · by <span class="text-zinc-200">fiyuu</span></p>
+        </div>
+      </a>
+
+      <!-- Public organization link -->
+      <a href="https://github.com/fox-relay" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold accent-btn">
+        <span>Organization</span>
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.28-2.6 5.22-5.08 5.5.4.35.75 1.03.75 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Profile Intro & Header Banner Card -->
+    <section class="hero-animate mb-8 rounded-2xl bg-surface border border-border overflow-hidden">
+      <!-- Customizable Header Banner Slot -->
+      <div id="hero-banner" class="relative h-36 sm:h-48 w-full default-banner-bg border-b border-border overflow-hidden group">
+        <img id="hero-banner-img" src="" alt="Header Banner" class="hidden w-full h-full object-cover group-hover:scale-[1.02]" />
+        <!-- Subtle geometric grid overlay when no custom image is set -->
+        <div id="hero-banner-pattern" class="absolute inset-0 opacity-15"
+             style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.2) 1px, transparent 0); background-size: 20px 20px;"></div>
+
+        <div class="absolute right-4 top-4 px-3 py-1.5 rounded-xl bg-black/50 border border-white/10 backdrop-blur-md text-[11px] font-mono text-zinc-300">
+          INDEPENDENT ROM PROJECT
+        </div>
+      </div>
+
+      <!-- Profile Avatar + Personal Intro + fox-relay Description -->
+      <div class="px-5 sm:px-7 pb-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-10 sm:-mt-12 mb-4 relative z-10">
+          <div class="flex items-end gap-4">
+            <img src="https://avatars.githubusercontent.com/kitsunee02"
+                 onerror="this.onerror=null;this.src='https://placehold.co/160x160/111115/ef4444?text=kitsunee02';"
+                 alt="kitsunee02 avatar"
+                 class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-4 border-surface bg-card shadow-xl" />
+            <div class="pb-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">fiyuu</h1>
+                <a href="https://github.com/kitsunee02" target="_blank" rel="noopener noreferrer"
+                   class="text-xs font-mono px-2 py-0.5 rounded-lg accent-pill hover:opacity-90 transition">
+                  @kitsunee02
+                </a>
+              </div>
+              <p class="text-xs font-mono text-zinc-400 mt-0.5">Android ROM Maintainer &amp; Device Tree Tinkerer</p>
+            </div>
+          </div>
+
+          <!-- Compact Counters -->
+          <div class="flex items-center gap-2.5 self-start sm:self-end">
+            <div class="px-3.5 py-1.5 rounded-xl bg-void border border-border text-xs font-mono">
+              <span class="text-zinc-400">Releases:</span> <span id="stat-posts" class="text-white font-semibold">0</span>
+            </div>
+            <div class="px-3.5 py-1.5 rounded-xl bg-void border border-border text-xs font-mono">
+              <span class="text-zinc-400">Devices:</span> <span id="stat-devices" class="text-white font-semibold">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personal Bio & fox-relay Relay Host Overview -->
+        <div class="space-y-2.5 text-sm text-zinc-300 leading-relaxed max-w-3xl">
+          <p>
+            Hey, I'm <span class="text-white font-medium">fiyuu</span> (<span class="font-mono text-xs text-zinc-400">kitsunee02</span>). I maintain independent Android ROM builds, source modifications and release infrastructure. This is the place where my projects and supported devices come together.
+          </p>
+          <p class="text-zinc-400 text-xs sm:text-sm">
+            <span class="font-mono text-zinc-200 font-medium">Fox Relay</span> is the public release hub for my work. Build listings, changelogs and verified download details will appear here as releases become available. OTA integration is being developed separately.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Device Tabs & Search/Filter Bar -->
+    <section class="mb-6 space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
+        <div id="device-tabs" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Search Input -->
+        <div class="relative flex-1 max-w-sm">
+          <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search-input" type="text" placeholder="Search ROM, version, device..."
+                 oninput="handleSearch(this.value)"
+                 class="w-full pl-10 pr-4 py-2 rounded-xl bg-surface border border-border text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none transition" />
+        </div>
+
+        <!-- Clean Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" id="filter-pills">
+          <button data-filter="all" onclick="setTagFilter('all')" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-mono accent-pill cursor-pointer">All</button>
+          <button data-filter="Android 17" onclick="setTagFilter('Android 17')" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer">A17</button>
+          <button data-filter="Android 16" onclick="setTagFilter('Android 16')" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer">A16</button>
+          <button data-filter="Android 15" onclick="setTagFilter('Android 15')" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer">A15</button>
+          <button data-filter="Android 14" onclick="setTagFilter('Android 14')" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer">A14</button>
+          <button data-filter="Vanilla" onclick="setTagFilter('Vanilla')" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer">Vanilla</button>
+          <button data-filter="MicroG" onclick="setTagFilter('MicroG')" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer">MicroG</button>
+          <button data-filter="GApps" onclick="setTagFilter('GApps')" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer">GApps</button>
+        </div>
+      </div>
+      <p class="text-[11px] font-mono text-zinc-500">Public release index <span class="text-zinc-700">·</span> Updated when a release is published</p>
+    </section>
+
+    <!-- Super Clean Release Cards Grid -->
+    <section id="release-feed" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <!-- Cards rendered dynamically -->
+    </section>
+
+    <!-- Empty / Loading / Error State -->
+    <div id="empty-state" class="hidden rounded-2xl bg-surface border border-border p-9 sm:p-12 text-center">
+      <div class="mx-auto mb-4 w-12 h-12 rounded-2xl bg-accentSoft border border-border flex items-center justify-center text-accent">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 3.75h7.5L19 8.25v12A1.75 1.75 0 0 1 17.25 22h-10.5A1.75 1.75 0 0 1 5 20.25V5.5A1.75 1.75 0 0 1 6.75 3.75Z"/><path d="M14 4v5h5M8 14h8M8 17.5h5"/></svg>
+      </div>
+      <p id="empty-title" class="font-semibold text-white text-base">No releases published yet</p>
+      <p id="empty-description" class="mx-auto mt-2 max-w-lg text-sm text-zinc-400 leading-relaxed">Fox Relay is up, but the release index is empty for now. Once the first ROM build is ready and verified, its download, changelog and build information will appear here.</p>
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+        <a href="https://github.com/fox-relay" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-semibold accent-btn">Explore Fox Relay</a>
+        <a href="https://github.com/fox-relay/relay-point" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-mono bg-card border border-border text-zinc-300 hover:text-white">Website source</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-border bg-void mt-14">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-xs font-mono text-zinc-400">
+        fox-relay · maintained by <a href="https://github.com/kitsunee02" target="_blank" rel="noopener noreferrer" class="text-zinc-200 hover:underline">kitsunee02</a>
+      </div>
+
+      <nav class="flex flex-wrap items-center justify-center gap-4 sm:gap-5 text-xs font-mono text-zinc-400">
+        <a href="https://github.com/kitsunee02" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
+        <a href="https://github.com/fox-relay" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Organization</a>
+        <a href="https://github.com/fox-relay/relay-point" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Website source</a>
+        <a href="https://t.me/fiyuupi" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Telegram</a>
+        <a href="https://codeberg.org/kitsunee02" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Codeberg</a>
+        <a href="https://sourceforge.net/projects/xiaomiblossom/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Blossom archive</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Full Post Detail Modal (Clean: Description, Changelogs, Notes & Latest Download) -->
+  <div id="detail-modal" class="modal-backdrop fixed inset-0 z-40 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="modal-panel bg-surface border border-border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-4 border-b border-border pb-4">
+        <div>
+          <div id="modal-badges" class="flex flex-wrap items-center gap-1.5 mb-2"></div>
+          <h2 id="modal-title" class="text-xl font-bold text-white"></h2>
+          <p id="modal-meta" class="text-xs font-mono text-zinc-400 mt-1"></p>
+        </div>
+        <button onclick="closeDetailModal()" class="p-2 rounded-xl bg-card border border-border text-zinc-400 hover:text-white transition cursor-pointer" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="py-5 space-y-5">
+        <!-- Description -->
+        <div>
+          <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">About This Build</h3>
+          <p id="modal-description" class="text-sm text-zinc-200 bg-void border border-border rounded-xl p-4 leading-relaxed"></p>
+        </div>
+
+        <!-- Changelogs -->
+        <div>
+          <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Changelog</h3>
+          <ul id="modal-changelog" class="space-y-1.5 text-sm text-zinc-200 bg-void border border-border rounded-xl p-4 list-disc list-inside"></ul>
+        </div>
+
+        <!-- Flashing / Build Notes -->
+        <div>
+          <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Notes</h3>
+          <p id="modal-notes" class="text-sm text-zinc-300 bg-void border border-border rounded-xl p-4 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
+        <a id="modal-download-btn" href="#" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold accent-btn transition">
+          <span>Latest Download</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const RELEASES_URL = './data/releases.json';
+    let posts = [];
+    let selectedDevice = 'all';
+    let selectedTag = 'all';
+    let searchQuery = '';
+    let activePostId = null;
+    let loadFailed = false;
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+      })[char]);
+    }
+
+    function setEmptyState(title, description) {
+      $('empty-title').textContent = title;
+      $('empty-description').textContent = description;
+      $('empty-state').classList.remove('hidden');
+    }
+
+    function renderDeviceTabs() {
+      const container = $('device-tabs');
+      const deviceMap = new Map();
+      posts.forEach((post) => {
+        if (post.codename) deviceMap.set(post.codename, post.deviceLabel || post.codename);
+      });
+      $('stat-posts').textContent = String(posts.length);
+      $('stat-devices').textContent = String(deviceMap.size);
+
+      let html = `<button type="button" data-device="all" class="px-3.5 py-1.5 rounded-xl text-xs font-mono transition cursor-pointer ${selectedDevice === 'all' ? 'accent-pill' : 'bg-surface text-zinc-400 border border-border hover:text-zinc-200'}">All (${posts.length})</button>`;
+      [...deviceMap.entries()].sort(([a], [b]) => a.localeCompare(b)).forEach(([codename, label]) => {
+        const count = posts.filter((post) => post.codename === codename).length;
+        const active = selectedDevice === codename;
+        html += `<button type="button" data-device="${escapeHtml(codename)}" class="px-3.5 py-1.5 rounded-xl text-xs font-mono transition cursor-pointer ${active ? 'accent-pill' : 'bg-surface text-zinc-400 border border-border hover:text-zinc-200'}">${escapeHtml(codename)} <span class="opacity-70">(${escapeHtml(label)})</span> · ${count}</button>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderFeed() {
+      const feed = $('release-feed');
+      const emptyState = $('empty-state');
+      const query = searchQuery.trim().toLowerCase();
+      const filtered = posts.filter((post) => {
+        const matchesDevice = selectedDevice === 'all' || post.codename === selectedDevice;
+        const matchesTag = selectedTag === 'all' || post.androidVersion === selectedTag || post.variant === selectedTag;
+        const searchable = [post.romName, post.version, post.codename, post.deviceLabel, post.summary]
+          .filter(Boolean).join(' ').toLowerCase();
+        return matchesDevice && matchesTag && (!query || searchable.includes(query));
+      });
+
+      if (filtered.length === 0) {
+        feed.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        if (loadFailed) {
+          setEmptyState('Release index unavailable', 'The release list could not be loaded. Please try again later or check the website source for deployment updates.');
+        } else if (posts.length === 0) {
+          setEmptyState('No releases published yet', 'Fox Relay is up, but the release index is empty for now. Once the first ROM build is ready and verified, its download, changelog and build information will appear here.');
+        } else {
+          setEmptyState('No matching releases', 'No builds match the current device, Android version, variant or search filters. Clear the filters to see all published releases.');
+        }
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      feed.innerHTML = filtered.map((post, index) => `
+        <article data-post-id="${escapeHtml(post.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(post.romName)} ${escapeHtml(post.version)} release details"
+                 style="--stagger-index: ${index};" class="group rounded-2xl card-clean p-5 flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-mono accent-pill">${escapeHtml(post.codename)}</span>
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-mono bg-void text-zinc-300 border border-border">${escapeHtml(post.androidVersion)}</span>
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-mono bg-void text-zinc-400 border border-border">${escapeHtml(post.variant)}</span>
+              </div>
+              <span class="text-[11px] font-mono text-zinc-500 shrink-0">${escapeHtml(post.buildDate)}</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 mb-2">
+              <h2 class="text-base sm:text-lg font-bold text-white">${escapeHtml(post.romName)}</h2>
+              <span class="text-xs font-mono text-zinc-400 shrink-0">${escapeHtml(post.version)}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-400 line-clamp-2 leading-relaxed">${escapeHtml(post.summary || post.description || '')}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-border flex items-center justify-between text-xs font-mono text-zinc-400">
+            <span>${escapeHtml(post.deviceLabel || post.codename)}</span>
+            <span class="text-zinc-200 group-hover:translate-x-0.5 transition-transform">Release details →</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function smoothUpdateFeed() {
+      const feed = $('release-feed');
+      feed.classList.add('is-updating');
+      requestAnimationFrame(() => {
+        renderFeed();
+        requestAnimationFrame(() => feed.classList.remove('is-updating'));
+      });
+    }
+
+    function setDeviceFilter(codename) {
+      selectedDevice = codename;
+      renderDeviceTabs();
+      smoothUpdateFeed();
+    }
+
+    function setTagFilter(tag) {
+      selectedTag = tag;
+      document.querySelectorAll('.filter-pill').forEach((button) => {
+        const active = button.dataset.filter === tag;
+        button.className = active
+          ? 'filter-pill px-3 py-1.5 rounded-xl text-xs font-mono accent-pill cursor-pointer'
+          : 'filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer';
+      });
+      smoothUpdateFeed();
+    }
+
+    function handleSearch(value) {
+      searchQuery = value;
+      smoothUpdateFeed();
+    }
+
+    function resetFilters(event) {
+      if (event) event.preventDefault();
+      selectedDevice = 'all';
+      selectedTag = 'all';
+      searchQuery = '';
+      $('search-input').value = '';
+      setTagFilter('all');
+      renderDeviceTabs();
+      smoothUpdateFeed();
+    }
+
+    function openModalElement(id) {
+      const modal = $(id);
+      if (modal) modal.classList.add('is-open');
+    }
+
+    function closeDetailModal() {
+      $('detail-modal').classList.remove('is-open');
+      setTimeout(() => { activePostId = null; }, 320);
+    }
+
+    function openDetailModal(postId) {
+      const post = posts.find((item) => item.id === postId);
+      if (!post) return;
+      activePostId = post.id;
+      $('modal-badges').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono accent-pill">${escapeHtml(post.codename)} (${escapeHtml(post.deviceLabel || post.codename)})</span>
+        <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono bg-void text-zinc-300 border border-border">${escapeHtml(post.androidVersion)}</span>
+        <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono bg-void text-zinc-300 border border-border">${escapeHtml(post.variant)}</span>`;
+      $('modal-title').textContent = `${post.romName} ${post.version}`;
+      $('modal-meta').textContent = `Published ${post.buildDate} · by fiyuu`;
+      $('modal-description').textContent = post.description || post.summary || 'No description provided.';
+      $('modal-changelog').innerHTML = (Array.isArray(post.changelog) ? post.changelog : [])
+        .map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+      if (!post.changelog || post.changelog.length === 0) {
+        $('modal-changelog').innerHTML = '<li>Changelog not provided.</li>';
+      }
+      $('modal-notes').textContent = post.notes || 'Refer to the release thread for installation instructions.';
+      const download = $('modal-download-btn');
+      let safeDownloadUrl = '';
+      try {
+        const parsedUrl = new URL(post.downloadUrl || '');
+        if (parsedUrl.protocol === 'https:') safeDownloadUrl = parsedUrl.href;
+      } catch (_) {}
+      download.href = safeDownloadUrl || '#';
+      download.classList.toggle('opacity-50', !safeDownloadUrl);
+      download.setAttribute('aria-disabled', String(!safeDownloadUrl));
+      download.onclick = (event) => { if (!safeDownloadUrl) event.preventDefault(); };
+      openModalElement('detail-modal');
+    }
+
+    async function loadPosts() {
+      try {
+        const response = await fetch(RELEASES_URL, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error('The release index must be a JSON array.');
+        posts = data.filter((post) => post && typeof post === 'object' && post.id && post.romName && post.codename);
+        loadFailed = false;
+      } catch (error) {
+        console.error('Fox Relay release index:', error);
+        posts = [];
+        loadFailed = true;
+      }
+      renderDeviceTabs();
+      renderFeed();
+    }
+
+    $('device-tabs').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-device]');
+      if (button) setDeviceFilter(button.dataset.device);
+    });
+    $('release-feed').addEventListener('click', (event) => {
+      const card = event.target.closest('[data-post-id]');
+      if (card) openDetailModal(card.dataset.postId);
+    });
+    $('release-feed').addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const card = event.target.closest('[data-post-id]');
+      if (card) { event.preventDefault(); openDetailModal(card.dataset.postId); }
+    });
+    $('detail-modal').addEventListener('click', (event) => {
+      if (event.target.id === 'detail-modal') closeDetailModal();
+    });
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeDetailModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDeviceTabs();
+      setEmptyState('Loading releases…', 'Connecting to the Fox Relay release index.');
+      $('empty-state').classList.remove('hidden');
+      loadPosts();
+    });
+  </script>
+</body>
+</html>
