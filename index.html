@@ -8,14 +8,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Fox Relay" />
   <meta property="og:description" content="Independent Android ROM builds, release notes and maybe more." />
-  <meta property="og:image" content="https://relay-point.vercel.app/assets/fox-relay-banner.webp" />
-  <meta property="og:image:alt" content="Fox Relay banner artwork" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/366329240?v=4" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="stylesheet" href="./assets/tailwind.css" />
-  <!-- Google Sans Flex for Pixel-style UI, JetBrains Mono for compact technical metadata -->
+  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,100..1000&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     /* =====================================================================
@@ -46,8 +45,7 @@
     body {
       background-color: var(--bg-void);
       color: var(--text-main);
-      font-family: 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
-      font-optical-sizing: auto;
+      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
       transition:
         background-color 0.45s var(--ease-fluid),
@@ -219,7 +217,7 @@
              class="w-8 h-8 rounded-xl object-cover border border-border shrink-0" />
         <div class="truncate">
           <div class="flex items-center gap-2">
-            <span class="font-sans font-semibold text-sm sm:text-base tracking-tight text-white">fox-relay</span>
+            <span class="font-mono font-semibold text-sm sm:text-base tracking-tight text-white">fox-relay</span>
           </div>
           <p class="text-[11px] font-mono text-zinc-400 truncate">Android ROMs · releases</p>
         </div>
@@ -240,8 +238,8 @@
     <!-- Profile Intro & Header Banner Card -->
     <section class="hero-animate mb-8 rounded-2xl bg-surface border border-border overflow-hidden">
       <!-- Customizable Header Banner Slot -->
-      <div id="hero-banner" class="relative h-40 sm:h-56 w-full default-banner-bg border-b border-border overflow-hidden group">
-        <img id="hero-banner-img" src="./assets/fox-relay-banner.webp" alt="Fox Relay banner artwork featuring a close-up of an anime character with glowing amber eyes" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-[1.02] is-visible" style="object-position: center 42%;" />
+      <div id="hero-banner" class="relative h-36 sm:h-48 w-full default-banner-bg border-b border-border overflow-hidden group">
+        <img id="hero-banner-img" src="" alt="Header Banner" class="hidden w-full h-full object-cover group-hover:scale-[1.02]" />
         <!-- Subtle geometric grid overlay when no custom image is set -->
         <div id="hero-banner-pattern" class="absolute inset-0 opacity-15"
              style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.2) 1px, transparent 0); background-size: 20px 20px;"></div>
@@ -263,11 +261,11 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">fiyuu</h1>
                 <a href="https://github.com/kitsunee02" target="_blank" rel="noopener noreferrer"
-                   class="text-xs font-sans px-2 py-0.5 rounded-lg accent-pill hover:opacity-90 transition">
+                   class="text-xs font-mono px-2 py-0.5 rounded-lg accent-pill hover:opacity-90 transition">
                   @kitsunee02
                 </a>
               </div>
-              <p class="text-xs font-sans text-zinc-400 mt-0.5">Maintainer &amp; Weird Tinkerer</p>
+              <p class="text-xs font-mono text-zinc-400 mt-0.5">Maintainer &amp; Weird Tinkerer</p>
             </div>
           </div>
 
