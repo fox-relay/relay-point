@@ -1,1 +1,21 @@
-[]
+[
+	{
+	  "id": "PixelOS-android-14-blossom-20261207",
+	  "romName": "PixelOS",
+	  "version": "0806",
+	  "codename": "Blossom",
+	  "deviceLabel": "Device name",
+	  "androidVersion": "Android 14",
+	  "variant": "Vanilla",
+	  "buildDate": "2026-12-07",
+	  "summary": "A concise summary of this build.",
+	  "description": "Hotfix Release.",
+	  "changelog": ["Fixed bluetooth", "fixed cinematic wallpaper"],
+	  "notes": "Installation instructions and important warnings.",
+	  "filename": "PixelOS_blossom-14.0-20261207-0806.zip",
+	  "size": 1.7GB,
+	  "downloadUrl": "https://t.me/burnedaashes/63",
+	  "md5": "d7dfea0043e905304d82eb8e781a03a2",
+	  "sha256": "2bd44d60a0ae97fd79bb3d96e1b45bd46e6010461fcb7ec12d61c024e691da07"
+	}
+]
