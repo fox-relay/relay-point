@@ -12,10 +12,10 @@
   <meta property="og:image:alt" content="Fox Relay banner artwork" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="stylesheet" href="./assets/tailwind.css" />
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Sans Flex for Pixel-style UI, JetBrains Mono for compact technical metadata -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,100..1000&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     /* =====================================================================
@@ -46,7 +46,8 @@
     body {
       background-color: var(--bg-void);
       color: var(--text-main);
-      font-family: 'Inter', sans-serif;
+      font-family: 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
+      font-optical-sizing: auto;
       overflow-x: hidden;
       transition:
         background-color 0.45s var(--ease-fluid),
@@ -218,7 +219,7 @@
              class="w-8 h-8 rounded-xl object-cover border border-border shrink-0" />
         <div class="truncate">
           <div class="flex items-center gap-2">
-            <span class="font-mono font-semibold text-sm sm:text-base tracking-tight text-white">fox-relay</span>
+            <span class="font-sans font-semibold text-sm sm:text-base tracking-tight text-white">fox-relay</span>
           </div>
           <p class="text-[11px] font-mono text-zinc-400 truncate">Android ROMs · releases</p>
         </div>
@@ -262,11 +263,11 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">fiyuu</h1>
                 <a href="https://github.com/kitsunee02" target="_blank" rel="noopener noreferrer"
-                   class="text-xs font-mono px-2 py-0.5 rounded-lg accent-pill hover:opacity-90 transition">
+                   class="text-xs font-sans px-2 py-0.5 rounded-lg accent-pill hover:opacity-90 transition">
                   @kitsunee02
                 </a>
               </div>
-              <p class="text-xs font-mono text-zinc-400 mt-0.5">Maintainer &amp; Weird Tinkerer</p>
+              <p class="text-xs font-sans text-zinc-400 mt-0.5">Maintainer &amp; Weird Tinkerer</p>
             </div>
           </div>
 
