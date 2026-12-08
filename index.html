@@ -8,7 +8,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Fox Relay" />
   <meta property="og:description" content="Independent Android ROM builds, release notes and maybe more." />
-  <meta property="og:image" content="https://avatars.githubusercontent.com/u/366329240?v=4" />
+  <meta property="og:image" content="https://relay-point.vercel.app/assets/banner.jpg" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="stylesheet" href="./assets/tailwind.css" />
   <!-- Google Sans Flex for Pixel-style UI, JetBrains Mono for compact technical metadata -->
@@ -240,7 +240,7 @@
     <section class="hero-animate mb-8 rounded-2xl bg-surface border border-border overflow-hidden">
       <!-- Customizable Header Banner Slot -->
       <div id="hero-banner" class="relative h-36 sm:h-48 w-full default-banner-bg border-b border-border overflow-hidden group">
-        <img id="hero-banner-img" src="" alt="Header Banner" class="hidden w-full h-full object-cover group-hover:scale-[1.02]" />
+        <img id="hero-banner-img" src="./assets/banner.jpg" alt="" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-[1.02] is-visible" style="object-position: center 42%;" />
         <!-- Subtle geometric grid overlay when no custom image is set -->
         <div id="hero-banner-pattern" class="absolute inset-0 opacity-15"
              style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.2) 1px, transparent 0); background-size: 20px 20px;"></div>
