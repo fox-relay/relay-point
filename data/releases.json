@@ -4,7 +4,7 @@
     "romName": "PixelOS",
     "codename": "blossom",
     "androidVersion": "Android 14",
-    "variant": "Vanilla",
+    "variant": "GAPPS",
     "buildDate": "2026-12-07",
     "description": "Hotfix Release.",
     "changelog": [
