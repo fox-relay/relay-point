@@ -388,7 +388,7 @@
 
         <!-- Earlier versions (only for "updatable" entries that have older releases) -->
         <div id="modal-history-section" class="hidden">
-          <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Earlier Versions</h3>
+          <h3 id="modal-history-title" class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Earlier Versions</h3>
           <ul id="modal-history" class="divide-y divide-border text-sm text-zinc-300 bg-void border border-border rounded-xl"></ul>
         </div>
       </div>
@@ -397,7 +397,7 @@
       <div class="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
         <a id="modal-download-btn" href="#" target="_blank" rel="noopener noreferrer"
            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold accent-btn transition">
-          <span>Latest Download</span>
+          <span id="modal-download-label">Latest Download</span>
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         </a>
       </div>
@@ -659,15 +659,20 @@
       }
     }
 
-    function openDetailModal(postId) {
-      const post = posts.find((item) => item.id === postId);
-      if (!post) return;
-      activePostId = post.id;
+    function openDetailModal(postId, buildId) {
+      const series = posts.find((item) => item.id === postId);
+      if (!series) return;
+      activePostId = series.id;
+      // The card is the newest build; older builds of the same ROM live in series._history (newest first)
+      // and open here with their own details.
+      const builds = [series, ...(Array.isArray(series._history) ? series._history : [])];
+      const post = builds.find((item) => item.id === buildId) || series;
       $('modal-badges').innerHTML = [
         postType(post) !== 'rom' ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-mono bg-void text-zinc-200 border border-border">${escapeHtml(TYPE_LABELS[postType(post)])}</span>` : '',
         post.codename ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-mono accent-pill">${escapeHtml(post.codename)}${post.deviceLabel && post.deviceLabel !== post.codename ? ` (${escapeHtml(post.deviceLabel)})` : ''}</span>` : '',
         post.androidVersion ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-mono bg-void text-zinc-300 border border-border">${escapeHtml(post.androidVersion)}</span>` : '',
-        post.variant ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-mono bg-void text-zinc-200 border border-border">${escapeHtml(variantLabel(post.variant))}</span>` : ''
+        post.variant ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-mono bg-void text-zinc-200 border border-border">${escapeHtml(variantLabel(post.variant))}</span>` : '',
+        post !== series ? '<span class="px-2.5 py-0.5 rounded-lg text-xs font-mono bg-void text-zinc-400 border border-border">Older build</span>' : ''
       ].join('');
       $('modal-title').textContent = `${postName(post)} ${post.version || ''}`.trim();
       $('modal-meta').textContent = `${post.buildDate ? `Published ${post.buildDate} · ` : ''}by fiyuu`;
@@ -680,23 +685,29 @@
       $('modal-changelog-section').classList.toggle('hidden', changelog.length === 0);
       $('modal-notes').textContent = post.notes || '';
       $('modal-notes-section').classList.toggle('hidden', !post.notes);
+      // Other builds of this ROM, newest first. Each opens with its own description and changelog.
       const historySection = $('modal-history-section');
-      const history = Array.isArray(post._history) ? post._history : [];
-      historySection.classList.toggle('hidden', history.length === 0);
-      $('modal-history').innerHTML = history.map((older) => {
-        const olderUrl = safeHttpsUrl(older.downloadUrl);
-        const label = `${escapeHtml(older.version || older.filename || 'Earlier build')}${older.buildDate ? ` <span class="text-zinc-500 font-mono text-xs">· ${escapeHtml(older.buildDate)}</span>` : ''}`;
-        return `<li class="flex items-center justify-between gap-3 px-4 py-2.5"><span>${label}</span>${olderUrl
-          ? `<a href="${escapeHtml(olderUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-zinc-200 hover:underline shrink-0">Download</a>`
-          : ''}</li>`;
+      const others = builds.filter((item) => item !== post);
+      historySection.classList.toggle('hidden', others.length === 0);
+      $('modal-history').innerHTML = others.map((other) => {
+        const name = other.version || other.buildDate || other.filename || 'Build';
+        const sub = other.version && other.buildDate ? ` <span class="text-zinc-500 font-mono text-xs">· ${escapeHtml(other.buildDate)}</span>` : '';
+        const badge = other === series ? ' <span class="text-[11px] font-mono accent-pill px-1.5 py-0.5 rounded-md">Latest</span>' : '';
+        return `<li><button type="button" data-build-id="${escapeHtml(other.id)}" class="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-card transition cursor-pointer"><span>${escapeHtml(name)}${sub}${badge}</span><span class="text-xs font-mono text-zinc-400 shrink-0">Details →</span></button></li>`;
       }).join('');
+      $('modal-history-title').textContent = post === series ? 'Earlier Versions' : 'Other Versions';
+      $('modal-history').onclick = (event) => {
+        const btn = event.target.closest('[data-build-id]');
+        if (btn) { openDetailModal(series.id, btn.dataset.buildId); $('detail-modal').querySelector('.modal-panel').scrollTop = 0; }
+      };
       const download = $('modal-download-btn');
       const safeDownloadUrl = safeHttpsUrl(post.downloadUrl);
       download.href = safeDownloadUrl || '#';
       download.classList.toggle('hidden', !safeDownloadUrl);
       download.setAttribute('aria-disabled', String(!safeDownloadUrl));
       download.onclick = (event) => { if (!safeDownloadUrl) event.preventDefault(); };
-      openModalElement('detail-modal');
+      $('modal-download-label').textContent = post === series ? 'Latest Download' : 'Download';
+      if (!$('detail-modal').classList.contains('is-open')) openModalElement('detail-modal');
     }
 
     async function loadPosts() {

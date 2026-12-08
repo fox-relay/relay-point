@@ -58,7 +58,7 @@ For modules and apps, use `name` instead of `romName` (either works), and `coden
 
 **Updating an entry.** Releases that belong together form a *series*. By default a series is the same `type` + name + `codename` + `androidVersion` + `variant`. To group entries differently (for example a module that spans several Android versions), give them the same `series` string. To publish an update, **add a new object** with a newer `buildDate` and leave the old one in the file. The site shows only the newest one as the card, and what happens to the rest depends on `updateMode` of the newest entry:
 
-- `"updatable"` — older releases stay available under **Earlier Versions** in the details popup, each with its own download link.
+- `"updatable"` — older releases are hidden from the main page and listed under **Earlier Versions** in the newest build's popup, newest first. Each one opens with its own description, changelog, notes and download link.
 - `"forget"` — older releases are hidden completely. Use this when old builds should no longer be offered (for example a hotfix that replaces a broken build).
 
 This works the same way for ROMs, modules and apps. Example module entry:
