@@ -6,7 +6,7 @@ Relay Point is a static website. It reads its public release catalogue from [`da
 
 ## Local development
 
-Requirements: Node.js 20 or newer.
+Requirements: Node.js 22 (matches the `engines` field in `package.json`).
 
 ```bash
 npm install --no-audit --no-fund

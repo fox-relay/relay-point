@@ -309,16 +309,8 @@
         </div>
 
         <!-- Clean Filter Pills -->
-        <div class="flex flex-wrap items-center gap-1.5" id="filter-pills">
-          <button data-filter="all" onclick="setTagFilter('all')" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-mono accent-pill cursor-pointer">All</button>
-          <button data-filter="Android 17" onclick="setTagFilter('Android 17')" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer">A17</button>
-          <button data-filter="Android 16" onclick="setTagFilter('Android 16')" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer">A16</button>
-          <button data-filter="Android 15" onclick="setTagFilter('Android 15')" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer">A15</button>
-          <button data-filter="Android 14" onclick="setTagFilter('Android 14')" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer">A14</button>
-          <button data-filter="Vanilla" onclick="setTagFilter('Vanilla')" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer">Vanilla</button>
-          <button data-filter="MicroG" onclick="setTagFilter('MicroG')" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer">MicroG</button>
-          <button data-filter="GApps" onclick="setTagFilter('GApps')" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer">GApps</button>
-        </div>
+        <!-- Pills are generated from the published releases (Android version + variant) -->
+        <div class="flex flex-wrap items-center gap-1.5" id="filter-pills"></div>
       </div>
       <p class="text-[11px] font-mono text-zinc-500">Public release index <span class="text-zinc-700">·</span> Updated when a release is published</p>
     </section>
@@ -352,16 +344,16 @@
       <nav class="flex flex-wrap items-center justify-center gap-4 sm:gap-5 text-xs font-mono text-zinc-400">
         <a href="https://github.com/kitsunee02" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
         <a href="https://github.com/fox-relay" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Organization</a>
-        <a href="https://t.me/fiyuupi" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Telegram</a>
-        <a href="https://t.me/kitsuneee02" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Telegram</a>
+        <a href="https://t.me/fiyuupi" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Telegram (fiyuupi)</a>
+        <a href="https://t.me/kitsuneee02" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Telegram (kitsuneee02)</a>
         <a href="https://sourceforge.net/projects/xiaomiblossom/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Blossom archive</a>
       </nav>
     </div>
   </footer>
 
   <!-- Full Post Detail Modal (Clean: Description, Changelogs, Notes & Latest Download) -->
-  <div id="detail-modal" class="modal-backdrop fixed inset-0 z-40 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="modal-panel bg-surface border border-border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+  <div id="detail-modal" class="modal-backdrop fixed inset-0 z-40 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4" aria-hidden="true">
+    <div class="modal-panel bg-surface border border-border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
       <!-- Header -->
       <div class="flex items-start justify-between gap-4 border-b border-border pb-4">
         <div>
@@ -443,7 +435,7 @@
       [...deviceMap.entries()].sort(([a], [b]) => a.localeCompare(b)).forEach(([codename, label]) => {
         const count = posts.filter((post) => post.codename === codename).length;
         const active = selectedDevice === codename;
-        html += `<button type="button" data-device="${escapeHtml(codename)}" class="px-3.5 py-1.5 rounded-xl text-xs font-mono transition cursor-pointer ${active ? 'accent-pill' : 'bg-surface text-zinc-400 border border-border hover:text-zinc-200'}">${escapeHtml(codename)} <span class="opacity-70">(${escapeHtml(label)})</span> · ${count}</button>`;
+        html += `<button type="button" data-device="${escapeHtml(codename)}" class="px-3.5 py-1.5 rounded-xl text-xs font-mono transition cursor-pointer ${active ? 'accent-pill' : 'bg-surface text-zinc-400 border border-border hover:text-zinc-200'}">${escapeHtml(codename)}${label !== codename ? ` <span class="opacity-70">(${escapeHtml(label)})</span>` : ''} · ${count}</button>`;
       });
       container.innerHTML = html;
     }
@@ -515,14 +507,24 @@
       smoothUpdateFeed();
     }
 
+    function renderFilterPills() {
+      const container = $('filter-pills');
+      const androidVersions = [...new Set(posts.map((post) => post.androidVersion).filter(Boolean))]
+        .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+      const variants = [...new Set(posts.map((post) => post.variant).filter(Boolean))].sort();
+      const tags = [...androidVersions, ...variants];
+      if (selectedTag !== 'all' && !tags.includes(selectedTag)) selectedTag = 'all';
+      const pillClass = (active) => active
+        ? 'filter-pill px-3 py-1.5 rounded-xl text-xs font-mono accent-pill cursor-pointer'
+        : 'filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer';
+      container.innerHTML = ['all', ...tags].map((tag) =>
+        `<button type="button" data-filter="${escapeHtml(tag)}" class="${pillClass(tag === selectedTag)}">${tag === 'all' ? 'All' : escapeHtml(tag)}</button>`
+      ).join('');
+    }
+
     function setTagFilter(tag) {
       selectedTag = tag;
-      document.querySelectorAll('.filter-pill').forEach((button) => {
-        const active = button.dataset.filter === tag;
-        button.className = active
-          ? 'filter-pill px-3 py-1.5 rounded-xl text-xs font-mono accent-pill cursor-pointer'
-          : 'filter-pill px-3 py-1.5 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-border hover:text-zinc-200 cursor-pointer';
-      });
+      renderFilterPills();
       smoothUpdateFeed();
     }
 
@@ -537,19 +539,55 @@
       selectedTag = 'all';
       searchQuery = '';
       $('search-input').value = '';
-      setTagFilter('all');
       renderDeviceTabs();
-      smoothUpdateFeed();
+      setTagFilter('all');
     }
+
+    let lastFocusedElement = null;
 
     function openModalElement(id) {
       const modal = $(id);
-      if (modal) modal.classList.add('is-open');
+      if (!modal) return;
+      lastFocusedElement = document.activeElement;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      // The backdrop fades in via a visibility transition, so wait a beat before moving focus
+      setTimeout(() => {
+        const closeButton = modal.querySelector('button[aria-label="Close"]');
+        if (closeButton && modal.classList.contains('is-open')) closeButton.focus({ preventScroll: true });
+      }, 60);
     }
 
     function closeDetailModal() {
-      $('detail-modal').classList.remove('is-open');
+      const modal = $('detail-modal');
+      if (!modal.classList.contains('is-open')) return;
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus({ preventScroll: true });
+      }
+      lastFocusedElement = null;
       setTimeout(() => { activePostId = null; }, 320);
+    }
+
+    // Keep Tab / Shift+Tab inside the open dialog
+    function trapModalFocus(event) {
+      const modal = $('detail-modal');
+      if (event.key !== 'Tab' || !modal.classList.contains('is-open')) return;
+      const focusable = [...modal.querySelectorAll('a[href]:not([aria-disabled="true"]), button, [tabindex]:not([tabindex="-1"])')];
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!modal.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
 
     function openDetailModal(postId) {
@@ -557,7 +595,7 @@
       if (!post) return;
       activePostId = post.id;
       $('modal-badges').innerHTML = `
-        <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono accent-pill">${escapeHtml(post.codename)} (${escapeHtml(post.deviceLabel || post.codename)})</span>
+        <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono accent-pill">${escapeHtml(post.codename)}${post.deviceLabel && post.deviceLabel !== post.codename ? ` (${escapeHtml(post.deviceLabel)})` : ''}</span>
         <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono bg-void text-zinc-300 border border-border">${escapeHtml(post.androidVersion)}</span>
         <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono bg-void text-zinc-300 border border-border">${escapeHtml(post.variant)}</span>`;
       $('modal-title').textContent = `${post.romName} ${post.version}`;
@@ -596,9 +634,14 @@
         loadFailed = true;
       }
       renderDeviceTabs();
+      renderFilterPills();
       renderFeed();
     }
 
+    $('filter-pills').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-filter]');
+      if (button) setTagFilter(button.dataset.filter);
+    });
     $('device-tabs').addEventListener('click', (event) => {
       const button = event.target.closest('[data-device]');
       if (button) setDeviceFilter(button.dataset.device);
@@ -617,10 +660,12 @@
     });
     window.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') closeDetailModal();
+      trapModalFocus(event);
     });
 
     window.addEventListener('DOMContentLoaded', () => {
       renderDeviceTabs();
+      renderFilterPills();
       setEmptyState('Loading releases…', 'Connecting to the Fox Relay release index.');
       $('empty-state').classList.remove('hidden');
       loadPosts();
