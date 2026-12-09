@@ -204,38 +204,49 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Left-side blinking warning toast */
     .nocturne-left-toast {
       position: fixed;
-      top: 76px; /* sits just below your h-16 top header; use 16px for very top-left */
+      top: 76px;
       left: 16px;
       z-index: 9999;
-      width: 280px;
+      width: fit-content;
+      max-width: 210px;
       background: #171024;
       border: 1px solid #a855f7;
-      border-left: 5px solid #a855f7;
-      border-radius: 8px;
-      padding: 12px 14px;
+      border-left: 3px solid #a855f7;
+      border-radius: 6px;
+      padding: 7px 10px;
       color: #f3e8ff;
       font-family: 'Google Sans Flex', system-ui, sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.72rem;
+      line-height: 1.35;
       transition: none;
-      animation: glow-left-toast 1.2s ease-in-out infinite;
+      animation:
+        toast-fade-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        toast-fade-blink 1.6s ease-in-out 0.55s infinite;
     }
 
-    @keyframes glow-left-toast {
-      0%, 100% {
+    @keyframes toast-fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
         opacity: 1;
-        box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+        transform: translateY(0);
       }
-      50% {
-        opacity: 0.38;
-        box-shadow: none;
-      }
+    }
+
+    @keyframes toast-fade-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .nocturne-left-toast { animation: none; }
+      .nocturne-left-toast {
+        animation: none;
+        opacity: 1;
+      }
     }
 
   </style>
@@ -243,7 +254,7 @@
 <body class="min-h-screen flex flex-col antialiased">
   <div class="nocturne-left-toast" role="alert">
   <strong>Notice:</strong><br>
-  I am offline.
+  OFFLINE.
 </div>
 
   <!-- Top Navigation Bar -->
