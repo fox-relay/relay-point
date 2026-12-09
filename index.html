@@ -17,6 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,100..1000&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
+  
     /* =====================================================================
        NOCTURNE PALETTE (Muted, understated violet-gray on pitch black)
        ===================================================================== */
@@ -203,9 +204,47 @@
       transform: translateY(0) scale(1);
     }
 
+    /* Left-side blinking warning toast */
+    .nocturne-left-toast {
+      position: fixed;
+      top: 76px; /* sits just below your h-16 top header; use 16px for very top-left */
+      left: 16px;
+      z-index: 9999;
+      width: 280px;
+      background: #171024;
+      border: 1px solid #a855f7;
+      border-left: 5px solid #a855f7;
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #f3e8ff;
+      font-family: 'Google Sans Flex', system-ui, sans-serif;
+      font-size: 0.85rem;
+      transition: none;
+      animation: glow-left-toast 1.2s ease-in-out infinite;
+    }
+
+    @keyframes glow-left-toast {
+      0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+      }
+      50% {
+        opacity: 0.38;
+        box-shadow: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nocturne-left-toast { animation: none; }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
+  <div class="nocturne-left-toast" role="alert">
+  <strong>Notice:</strong><br>
+  I am offline.
+</div>
 
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-30 bg-void backdrop-blur-md border-b border-border">
