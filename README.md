@@ -37,13 +37,19 @@ Example release record (replace every example value with verified release inform
   "notes": "Installation instructions and important warnings.",
   "filename": "rom-device-build.zip",
   "size": 1234567890,
-  "downloadUrl": "https://downloads.example.org/rom-device-build.zip",
+  "downloads": [
+    { "name": "Telegram", "url": "https://t.me/example/123" },
+    { "name": "SourceForge", "url": "https://sourceforge.net/projects/example/files/rom.zip/download" },
+    { "name": "Gofile", "url": "https://gofile.io/d/example" }
+  ],
   "md5": "replace-with-the-actual-md5",
   "sha256": "replace-with-the-actual-sha256"
 }
 ```
 
 `id`, `romName` and `codename` are required for a release card. The other fields populate the release details and can be expanded as the OTA metadata contract is implemented. Never publish placeholder URLs, invented changelogs, or hashes that have not been calculated from the actual package.
+
+**Download mirrors.** Use the `downloads` array to publish as many mirrors as you need. Each entry accepts a `url` and an optional `name`. When `name` is omitted, the site recognizes common hosts such as Telegram, SourceForge, Gofile, GitHub, Google Drive and MediaFire. It fetches the provider's favicon automatically; if the site does not expose one, a generic link icon is shown. For older release records, the single `downloadUrl` field remains supported as a fallback. Only HTTPS URLs are displayed.
 
 ### ROMs, modules and apps
 
