@@ -204,59 +204,10 @@
       transform: translateY(0) scale(1);
     }
 
-    .nocturne-left-toast {
-      position: fixed;
-      top: 76px;
-      left: 16px;
-      z-index: 9999;
-      width: fit-content;
-      max-width: 210px;
-      background: #171024;
-      border: 1px solid #a855f7;
-      border-left: 3px solid #a855f7;
-      border-radius: 6px;
-      padding: 7px 10px;
-      color: #f3e8ff;
-      font-family: 'Google Sans Flex', system-ui, sans-serif;
-      font-size: 0.72rem;
-      line-height: 1.35;
-      transition: none;
-      animation:
-        toast-fade-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-        toast-fade-blink 1.6s ease-in-out 0.55s infinite;
-    }
-
-    @keyframes toast-fade-in {
-      from {
-        opacity: 0;
-        transform: translateY(-6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes toast-fade-blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .nocturne-left-toast {
-        animation: none;
-        opacity: 1;
-      }
-    }
 
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
-  <div class="nocturne-left-toast" role="alert">
-  <strong>Notice:</strong><br>
-  OFFLINE.
-</div>
-
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-30 bg-void backdrop-blur-md border-b border-border">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
