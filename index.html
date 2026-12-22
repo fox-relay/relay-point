@@ -205,6 +205,138 @@
     }
 
 
+
+    /* Quiet floating presence control */
+    .presence-widget {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 174px;
+      padding: 10px 12px 10px 14px;
+      border: 1px solid rgba(147, 118, 184, 0.2);
+      border-radius: 15px;
+      background: rgba(12, 10, 17, 0.9);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .presence-copy {
+      display: grid;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .presence-kicker {
+      color: #777183;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+    }
+
+    .presence-value {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #e8e3ef;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .presence-dot {
+      width: 6px;
+      height: 6px;
+      flex: 0 0 6px;
+      border-radius: 999px;
+      background: #8cab98;
+      box-shadow: 0 0 0 3px rgba(140, 171, 152, 0.1);
+    }
+
+    .presence-widget[data-status="offline"] .presence-dot {
+      background: #9b8da9;
+      box-shadow: 0 0 0 3px rgba(155, 141, 169, 0.1);
+    }
+
+    .presence-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 7px;
+      border: 1px solid rgba(147, 118, 184, 0.2);
+      border-radius: 999px;
+      background: rgba(147, 118, 184, 0.08);
+      color: #b9a8d0;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .presence-switch:hover {
+      border-color: rgba(147, 118, 184, 0.38);
+      background: rgba(147, 118, 184, 0.14);
+    }
+
+    .presence-switch:focus-visible {
+      outline: 2px solid rgba(147, 118, 184, 0.72);
+      outline-offset: 3px;
+    }
+
+    .presence-track {
+      position: relative;
+      width: 25px;
+      height: 14px;
+      flex: 0 0 25px;
+      border-radius: 999px;
+      background: #393342;
+      transition: background-color 0.22s ease;
+    }
+
+    .presence-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #b8afc5;
+      transition: transform 0.22s ease, background-color 0.22s ease;
+    }
+
+    .presence-widget[data-status="online"] .presence-track {
+      background: #71598d;
+    }
+
+    .presence-widget[data-status="online"] .presence-thumb {
+      transform: translateX(11px);
+      background: #f0e9f8;
+    }
+
+    @media (max-width: 480px) {
+      .presence-widget {
+        right: 12px;
+        bottom: 12px;
+        min-width: 164px;
+        padding: 9px 10px 9px 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .presence-track,
+      .presence-thumb {
+        transition: none;
+      }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
@@ -406,6 +538,23 @@
   </div>
 
 
+
+  <!-- Compact, one-click presence status -->
+  <aside id="presence-widget" class="presence-widget" data-status="online" aria-label="Current availability">
+    <div class="presence-copy" aria-live="polite" aria-atomic="true">
+      <span class="presence-kicker">RIGHT NOW</span>
+      <span class="presence-value">
+        <span class="presence-dot" aria-hidden="true"></span>
+        <span id="presence-label">Online</span>
+      </span>
+    </div>
+    <button id="presence-toggle" class="presence-switch" type="button"
+            role="switch" aria-checked="true" aria-label="Set status offline" title="Change availability">
+      <span class="presence-track" aria-hidden="true"><span class="presence-thumb"></span></span>
+      <span id="presence-switch-label" aria-hidden="true">ON</span>
+    </button>
+  </aside>
+
   <script>
     const RELEASES_URL = './data/releases.json';
     let posts = [];
@@ -416,6 +565,37 @@
     let loadFailed = false;
 
     const $ = (id) => document.getElementById(id);
+
+    const PRESENCE_STORAGE_KEY = 'fox-relay-presence';
+
+    function readSavedPresence() {
+      try {
+        return localStorage.getItem(PRESENCE_STORAGE_KEY) === 'offline';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function setPresence(isOffline, persist = true) {
+      const widget = $('presence-widget');
+      const toggle = $('presence-toggle');
+      if (!widget || !toggle) return;
+
+      widget.dataset.status = isOffline ? 'offline' : 'online';
+      $('presence-label').textContent = isOffline ? 'Offline' : 'Online';
+      $('presence-switch-label').textContent = isOffline ? 'OFF' : 'ON';
+      toggle.setAttribute('aria-checked', String(!isOffline));
+      toggle.setAttribute('aria-label', isOffline ? 'Set status online' : 'Set status offline');
+
+      if (persist) {
+        try {
+          localStorage.setItem(PRESENCE_STORAGE_KEY, isOffline ? 'offline' : 'online');
+        } catch (_) {
+          // The switch still works for this page view when storage is unavailable.
+        }
+      }
+    }
+
 
     function escapeHtml(value) {
       return String(value ?? '').replace(/[&<>"']/g, (char) => ({
@@ -753,6 +933,11 @@
       if (event.key === 'Escape') closeDetailModal();
       trapModalFocus(event);
     });
+
+    $('presence-toggle').addEventListener('click', () => {
+      setPresence($('presence-widget').dataset.status !== 'offline');
+    });
+    setPresence(readSavedPresence(), false);
 
     window.addEventListener('DOMContentLoaded', () => {
       renderDeviceTabs();
