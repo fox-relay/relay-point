@@ -1,3 +1,4 @@
+
 [
   {
     "id": "pixelos-android-14-blossom-20261207",
@@ -8,7 +9,7 @@
     "buildDate": "2026-12-07",
     "description": "Hotfix Release.",
     "changelog": [
-      "Fixed bluetooth",
+      "Fixed Bluetooth",
       "Fixed cinematic wallpaper"
     ],
     "filename": "PixelOS_blossom-14.0-20261207-0806.zip",
@@ -16,5 +17,38 @@
     "downloadUrl": "https://t.me/burnedaashes/63",
     "md5": "d7dfea0043e905304d82eb8e781a03a2",
     "sha256": "2bd44d60a0ae97fd79bb3d96e1b45bd46e6010461fcb7ec12d61c024e691da07"
+  },
+  {
+    "id": "cherish-android13-blossom-gms-20261222-50971036690",
+    "romName": "CherishOS",
+    "codename": "blossom",
+    "androidVersion": "Android 13",
+    "variant": "GAPPS",
+    "buildDate": "2026-12-22",
+    "description": "New Release. Bugs expected",
+    "changelog": [
+      "Initial release",
+      "Launcher3 by default",
+      "VoLTE support — needs verification",
+      "Stucks on blank screen sometimes"
+    ],
+    "filename": "Cherish-OS-v4.12-20261222-0458-blossom-UNOFFICIAL-GApps.zip",
+    "size": "1.6 GB",
+    "downloads": [
+      {
+        "url": "https://t.me/realmashes/426"
+      },
+      {
+        "url": "https://github.com/kitsunee02/miku-blossom/releases/download/cherish-android13-blossom-gms-20261222-50971036690/Cherish-OS-v4.12-20261222-0458-blossom-UNOFFICIAL-GApps.zip"
+      },
+      {
+        "url": "https://sourceforge.net/projects/xiaomiblossom/files/lineage/20261222/Cherish-OS-v4.12-20261222-0458-blossom-UNOFFICIAL-GApps.zip/download"
+      },
+      {
+        "url": "https://gofile.io/d/zPBxvju7"
+      }
+    ],
+    "md5": "fbec01cf353a8f4e88f0b8953af4ead6",
+    "sha256": "164b35ed42a5182720273ae27a7a0de56053c09abc0db740f4147a02ebb4fe67"
   }
 ]
