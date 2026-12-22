@@ -206,136 +206,124 @@
 
 
 
-    /* Quiet floating presence control */
-    .presence-widget {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 35;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      min-width: 174px;
-      padding: 10px 12px 10px 14px;
-      border: 1px solid rgba(147, 118, 184, 0.2);
-      border-radius: 15px;
-      background: rgba(12, 10, 17, 0.9);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.32);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
 
-    .presence-copy {
-      display: grid;
-      gap: 3px;
-      min-width: 0;
-    }
-
-    .presence-kicker {
-      color: #777183;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      line-height: 1.2;
-    }
-
-    .presence-value {
+    /* Small status badge in the banner's upper-right corner */
+    .presence-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 2;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      color: #e8e3ef;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1.2;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      background: rgba(5, 4, 9, 0.58);
+      color: #d7d0e1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     .presence-dot {
       width: 6px;
       height: 6px;
       flex: 0 0 6px;
-      border-radius: 999px;
-      background: #8cab98;
-      box-shadow: 0 0 0 3px rgba(140, 171, 152, 0.1);
-    }
-
-    .presence-widget[data-status="offline"] .presence-dot {
+      border-radius: 50%;
       background: #9b8da9;
-      box-shadow: 0 0 0 3px rgba(155, 141, 169, 0.1);
+      box-shadow: 0 0 0 3px rgba(155, 141, 169, 0.12);
     }
 
-    .presence-switch {
-      display: inline-flex;
+    .presence-badge[data-status="online"] .presence-dot {
+      background: #91b99d;
+      box-shadow: 0 0 0 3px rgba(145, 185, 157, 0.12);
+    }
+
+    /* Download mirror cards */
+    .download-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 9px;
+    }
+
+    .download-link {
+      display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 7px;
-      border: 1px solid rgba(147, 118, 184, 0.2);
-      border-radius: 999px;
-      background: rgba(147, 118, 184, 0.08);
+      gap: 11px;
+      min-width: 0;
+      padding: 11px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--bg-void);
+      text-decoration: none;
+    }
+
+    .download-link:hover {
+      border-color: var(--accent-border);
+      background: #13101c;
+      transform: translateY(-1px);
+    }
+
+    .download-provider-icon-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      background: var(--bg-card);
+    }
+
+    .download-provider-icon {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+
+    .download-icon-fallback {
       color: #b9a8d0;
-      cursor: pointer;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-size: 17px;
       line-height: 1;
     }
 
-    .presence-switch:hover {
-      border-color: rgba(147, 118, 184, 0.38);
-      background: rgba(147, 118, 184, 0.14);
+    .download-link-copy {
+      display: grid;
+      gap: 3px;
+      min-width: 0;
     }
 
-    .presence-switch:focus-visible {
-      outline: 2px solid rgba(147, 118, 184, 0.72);
-      outline-offset: 3px;
+    .download-link-name {
+      overflow: hidden;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    .presence-track {
-      position: relative;
-      width: 25px;
-      height: 14px;
-      flex: 0 0 25px;
-      border-radius: 999px;
-      background: #393342;
-      transition: background-color 0.22s ease;
+    .download-link-host {
+      overflow-wrap: anywhere;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      line-height: 1.35;
     }
 
-    .presence-thumb {
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #b8afc5;
-      transition: transform 0.22s ease, background-color 0.22s ease;
+    .download-link-open {
+      margin-left: auto;
+      flex: 0 0 auto;
+      color: #9384a8;
+      font-size: 13px;
     }
 
-    .presence-widget[data-status="online"] .presence-track {
-      background: #71598d;
-    }
-
-    .presence-widget[data-status="online"] .presence-thumb {
-      transform: translateX(11px);
-      background: #f0e9f8;
-    }
-
-    @media (max-width: 480px) {
-      .presence-widget {
-        right: 12px;
-        bottom: 12px;
-        min-width: 164px;
-        padding: 9px 10px 9px 12px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .presence-track,
-      .presence-thumb {
-        transition: none;
-      }
-    }
 
   </style>
 </head>
@@ -378,8 +366,9 @@
         <div id="hero-banner-pattern" class="absolute inset-0 opacity-15"
              style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.2) 1px, transparent 0); background-size: 20px 20px;"></div>
 
-        <div class="absolute right-4 top-4 px-3 py-1.5 rounded-xl bg-black/50 border border-white/10 backdrop-blur-md text-[11px] font-mono text-zinc-300">
-          ayaya
+        <div id="presence-badge" class="presence-badge" data-status="offline" role="status" aria-label="Current status: offline">
+          <span class="presence-dot" aria-hidden="true"></span>
+          <span id="presence-label">Offline</span>
         </div>
       </div>
 
@@ -526,34 +515,17 @@
         </div>
       </div>
 
-      <!-- Footer Actions -->
-      <div class="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
-        <a id="modal-download-btn" href="#" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold accent-btn transition">
-          <span id="modal-download-label">Latest Download</span>
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        </a>
-      </div>
+      <!-- Download mirrors -->
+      <section class="pt-4 border-t border-border">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-400">Downloads</h3>
+          <span id="modal-download-count" class="text-[10px] font-mono text-zinc-500">0 mirrors</span>
+        </div>
+        <div id="modal-downloads" class="download-links"></div>
+      </section>
     </div>
   </div>
 
-
-
-  <!-- Compact, one-click presence status -->
-  <aside id="presence-widget" class="presence-widget" data-status="offline" aria-label="Current availability">
-    <div class="presence-copy" aria-live="polite" aria-atomic="true">
-      <span class="presence-kicker">RIGHT NOW</span>
-      <span class="presence-value">
-        <span class="presence-dot" aria-hidden="true"></span>
-        <span id="presence-label">Offline</span>
-      </span>
-    </div>
-    <button id="presence-toggle" class="presence-switch" type="button"
-            role="switch" aria-checked="false" aria-label="Set status online" title="Change availability">
-      <span class="presence-track" aria-hidden="true"><span class="presence-thumb"></span></span>
-      <span id="presence-switch-label" aria-hidden="true">OFF</span>
-    </button>
-  </aside>
 
   <script>
     const RELEASES_URL = './data/releases.json';
@@ -566,37 +538,18 @@
 
     const $ = (id) => document.getElementById(id);
 
-    const PRESENCE_STORAGE_KEY = 'fox-relay-presence';
+    // Change this one value to update the public status badge.
+    // Allowed values: 'online' or 'offline'.
+    const PRESENCE_STATUS = 'offline';
 
-    function readSavedPresence() {
-      try {
-        const saved = localStorage.getItem(PRESENCE_STORAGE_KEY);
-        return saved === null || saved === 'offline';
-      } catch (_) {
-        return true;
-      }
+    function renderPresenceStatus() {
+      const status = PRESENCE_STATUS === 'online' ? 'online' : 'offline';
+      const badge = $('presence-badge');
+      if (!badge) return;
+      badge.dataset.status = status;
+      badge.setAttribute('aria-label', `Current status: ${status}`);
+      $('presence-label').textContent = status === 'online' ? 'Online' : 'Offline';
     }
-
-    function setPresence(isOffline, persist = true) {
-      const widget = $('presence-widget');
-      const toggle = $('presence-toggle');
-      if (!widget || !toggle) return;
-
-      widget.dataset.status = isOffline ? 'offline' : 'online';
-      $('presence-label').textContent = isOffline ? 'Offline' : 'Online';
-      $('presence-switch-label').textContent = isOffline ? 'OFF' : 'ON';
-      toggle.setAttribute('aria-checked', String(!isOffline));
-      toggle.setAttribute('aria-label', isOffline ? 'Set status online' : 'Set status offline');
-
-      if (persist) {
-        try {
-          localStorage.setItem(PRESENCE_STORAGE_KEY, isOffline ? 'offline' : 'online');
-        } catch (_) {
-          // The switch still works for this page view when storage is unavailable.
-        }
-      }
-    }
-
 
     function escapeHtml(value) {
       return String(value ?? '').replace(/[&<>"']/g, (char) => ({
@@ -659,6 +612,72 @@
       } catch (_) {
         return '';
       }
+    }
+
+    const DOWNLOAD_PROVIDER_LABELS = {
+      't.me': 'Telegram',
+      'telegram.org': 'Telegram',
+      'sourceforge.net': 'SourceForge',
+      'gofile.io': 'Gofile',
+      'github.com': 'GitHub',
+      'drive.google.com': 'Google Drive',
+      'docs.google.com': 'Google Drive',
+      'mediafire.com': 'MediaFire',
+      'mega.nz': 'MEGA',
+      'androidfilehost.com': 'Android File Host'
+    };
+
+    function getDownloadProviderLabel(host) {
+      if (DOWNLOAD_PROVIDER_LABELS[host]) return DOWNLOAD_PROVIDER_LABELS[host];
+      const match = Object.keys(DOWNLOAD_PROVIDER_LABELS).find((domain) => host.endsWith(`.${domain}`));
+      return match ? DOWNLOAD_PROVIDER_LABELS[match] : host;
+    }
+
+    function getDownloadFaviconHost(host) {
+      // t.me is Telegram's short-link domain; use the main brand domain for its icon.
+      return host === 't.me' ? 'telegram.org' : host;
+    }
+
+    function getDownloadLinks(post) {
+      const entries = Array.isArray(post.downloads) && post.downloads.length
+        ? post.downloads
+        : (post.downloadUrl ? [{ url: post.downloadUrl, name: post.downloadName || '' }] : []);
+
+      return entries.map((entry) => {
+        const rawUrl = typeof entry === 'string' ? entry : (entry && typeof entry === 'object' ? entry.url : '');
+        const url = safeHttpsUrl(rawUrl);
+        if (!url) return null;
+
+        const parsed = new URL(url);
+        const host = parsed.hostname.toLowerCase().replace(/^www\\./, '');
+        const customName = typeof entry === 'object' && entry ? String(entry.name || '').trim() : '';
+        const label = customName || getDownloadProviderLabel(host);
+        const faviconHost = getDownloadFaviconHost(host);
+        const favicon = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(faviconHost)}&sz=64`;
+
+        return { url, host, label, favicon };
+      }).filter(Boolean);
+    }
+
+    function renderDownloadLinks(post) {
+      const links = getDownloadLinks(post);
+      $('modal-download-count').textContent = `${links.length} ${links.length === 1 ? 'mirror' : 'mirrors'}`;
+      $('modal-downloads').innerHTML = links.length
+        ? links.map((link) => `
+          <a class="download-link" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">
+            <span class="download-provider-icon-wrap">
+              <img class="download-provider-icon" src="${escapeHtml(link.favicon)}" alt="" loading="lazy"
+                   referrerpolicy="no-referrer" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
+              <span class="download-icon-fallback" hidden aria-hidden="true">↗</span>
+            </span>
+            <span class="download-link-copy">
+              <span class="download-link-name">${escapeHtml(link.label)}</span>
+              <span class="download-link-host">${escapeHtml(link.host)}</span>
+            </span>
+            <span class="download-link-open" aria-hidden="true">↗</span>
+          </a>
+        `).join('')
+        : '<p class="text-xs text-zinc-500">No download mirrors have been added for this build.</p>';
     }
 
     function setEmptyState(title, description) {
@@ -882,13 +901,7 @@
         const btn = event.target.closest('[data-build-id]');
         if (btn) { openDetailModal(series.id, btn.dataset.buildId); $('detail-modal').querySelector('.modal-panel').scrollTop = 0; }
       };
-      const download = $('modal-download-btn');
-      const safeDownloadUrl = safeHttpsUrl(post.downloadUrl);
-      download.href = safeDownloadUrl || '#';
-      download.classList.toggle('hidden', !safeDownloadUrl);
-      download.setAttribute('aria-disabled', String(!safeDownloadUrl));
-      download.onclick = (event) => { if (!safeDownloadUrl) event.preventDefault(); };
-      $('modal-download-label').textContent = post === series ? 'Latest Download' : 'Download';
+      renderDownloadLinks(post);
       if (!$('detail-modal').classList.contains('is-open')) openModalElement('detail-modal');
     }
 
@@ -935,10 +948,7 @@
       trapModalFocus(event);
     });
 
-    $('presence-toggle').addEventListener('click', () => {
-      setPresence($('presence-widget').dataset.status !== 'offline');
-    });
-    setPresence(readSavedPresence(), false);
+    renderPresenceStatus();
 
     window.addEventListener('DOMContentLoaded', () => {
       renderDeviceTabs();
