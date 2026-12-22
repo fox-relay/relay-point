@@ -540,18 +540,18 @@
 
 
   <!-- Compact, one-click presence status -->
-  <aside id="presence-widget" class="presence-widget" data-status="online" aria-label="Current availability">
+  <aside id="presence-widget" class="presence-widget" data-status="offline" aria-label="Current availability">
     <div class="presence-copy" aria-live="polite" aria-atomic="true">
       <span class="presence-kicker">RIGHT NOW</span>
       <span class="presence-value">
         <span class="presence-dot" aria-hidden="true"></span>
-        <span id="presence-label">Online</span>
+        <span id="presence-label">Offline</span>
       </span>
     </div>
     <button id="presence-toggle" class="presence-switch" type="button"
-            role="switch" aria-checked="true" aria-label="Set status offline" title="Change availability">
+            role="switch" aria-checked="false" aria-label="Set status online" title="Change availability">
       <span class="presence-track" aria-hidden="true"><span class="presence-thumb"></span></span>
-      <span id="presence-switch-label" aria-hidden="true">ON</span>
+      <span id="presence-switch-label" aria-hidden="true">OFF</span>
     </button>
   </aside>
 
@@ -570,9 +570,10 @@
 
     function readSavedPresence() {
       try {
-        return localStorage.getItem(PRESENCE_STORAGE_KEY) === 'offline';
+        const saved = localStorage.getItem(PRESENCE_STORAGE_KEY);
+        return saved === null || saved === 'offline';
       } catch (_) {
-        return false;
+        return true;
       }
     }
 
