@@ -51,4 +51,34 @@
     "md5": "fbec01cf353a8f4e88f0b8953af4ead6",
     "sha256": "164b35ed42a5182720273ae27a7a0de56053c09abc0db740f4147a02ebb4fe67"
   }
+    {
+    "id": "cherish-android13-blossom-gms-20261222-51066192223",
+    "romName": "CherishOS",
+    "codename": "blossom",
+    "androidVersion": "Android 13",
+    "variant": "GAPPS",
+    "buildDate": "2026-12-23",
+    "description": "Hotfix release",
+    "changelog": [
+      "Fixed SystemUI crashing due to a bug in notification animation."
+    ],
+    "filename": "Cherish-OS-v4.12-20261222-1915-blossom-UNOFFICIAL-GApps.zip",
+    "size": "1.6 GB",
+    "downloads": [
+      {
+        "url": "https://t.me/realmashes/429"
+      },
+      {
+        "url": "https://github.com/kitsunee02/miku-blossom/releases/download/cherish-android13-blossom-gms-20261222-50971036690/Cherish-OS-v4.12-20261222-0458-blossom-UNOFFICIAL-GApps.zip"
+      },
+      {
+        "url": "https://sourceforge.net/projects/xiaomiblossom/files/lineage/20261222/Cherish-OS-v4.12-20261222-0458-blossom-UNOFFICIAL-GApps.zip/download"
+      },
+      {
+        "url": "https://gofile.io/d/HDWn8Y3b"
+      }
+    ],
+    "md5": "",
+    "sha256": "d650e02b06458aca0d2d29e83c6db53810a02e3d18e092b7ebe88fd6d353a30f"
+  }
 ]
