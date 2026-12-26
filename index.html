@@ -360,8 +360,8 @@
     .announcement-panel {
       position: relative;
       z-index: 2;
-      width: min(100%, 880px);
-      max-height: min(900px, calc(100dvh - 48px));
+      width: min(100%, 900px);
+      max-height: min(780px, calc(100dvh - 48px));
       overflow: auto;
       border: 1px solid rgba(170, 151, 198, 0.22);
       border-radius: 20px;
@@ -381,19 +381,32 @@
       transform: translateY(0) scale(1);
     }
 
+    .announcement-layout {
+      display: grid;
+      grid-template-columns: minmax(190px, 0.34fr) minmax(0, 0.66fr);
+      align-items: stretch;
+    }
+
     .announcement-image-wrap {
-      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
       overflow: hidden;
-      border-bottom: 1px solid var(--border-color);
+      padding: 22px 14px;
+      border-right: 1px solid var(--border-color);
       background: #08070a;
     }
 
     .announcement-image {
       display: block;
       width: 100%;
+      max-width: 250px;
+      max-height: 180px;
       aspect-ratio: 16 / 9;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
+      border-radius: 10px;
     }
 
     .announcement-close {
@@ -421,10 +434,11 @@
     }
 
     .announcement-copy {
-      padding: 24px clamp(20px, 4vw, 38px) 30px;
+      min-width: 0;
+      padding: 26px clamp(20px, 3vw, 32px) 28px;
       color: #c6c1d0;
-      font-size: 14px;
-      line-height: 1.75;
+      font-size: 13px;
+      line-height: 1.72;
     }
 
     .announcement-copy h2 {
@@ -498,9 +512,17 @@
       transform: translateY(-1px);
     }
 
-    @media (max-width: 420px) {
+    @media (max-width: 680px) {
       .announcement-backdrop { padding: 10px; }
-      .announcement-panel { max-height: calc(100dvh - 20px); border-radius: 16px; }
+      .announcement-panel { width: min(100%, 620px); max-height: calc(100dvh - 20px); border-radius: 16px; }
+      .announcement-layout { grid-template-columns: 1fr; }
+      .announcement-image-wrap {
+        justify-content: flex-start;
+        padding: 10px 54px 10px 16px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .announcement-image { width: min(100%, 360px); max-height: 104px; }
       .announcement-copy { padding: 19px 18px 24px; font-size: 13px; }
       .announcement-close { top: 9px; right: 9px; width: 33px; height: 33px; }
     }
@@ -738,31 +760,34 @@
     </div>
 
     <section class="announcement-panel" role="dialog" aria-modal="true" aria-labelledby="blossom-message-title" tabindex="-1">
-      <div class="announcement-image-wrap">
-        <img class="announcement-image" src="./assets/blossom-final-stretch.webp" alt="Fiyuu's silver-haired kitsune character in warm golden light" />
-        <button class="announcement-close" type="button" aria-label="Close announcement">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
-        </button>
-      </div>
+      <button class="announcement-close" type="button" aria-label="Close announcement">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+      </button>
 
-      <div class="announcement-copy">
-        <h2 id="blossom-message-title"><strong>Redmi 9A (blossom) — last stretch 💜</strong></h2>
-        <p class="announcement-aside">(You can ignore this, just leaving it here since it's my channel.)</p>
+      <div class="announcement-layout">
+        <div class="announcement-image-wrap">
+          <img class="announcement-image" src="./assets/blossom-final-stretch.webp" alt="Fiyuu's silver-haired kitsune character in warm golden light" />
+        </div>
 
-        <p>Since late November: BlissOS, Project Clover, PixelOS, Cherish, HsinOS. ~30 builds on GitHub, ~150 runs, 500+ hours of Actions time.</p>
+        <div class="announcement-copy">
+          <h2 id="blossom-message-title"><strong>Redmi 9A (blossom) — last stretch 💜</strong></h2>
+          <p class="announcement-aside">(You can ignore this, just leaving it here since it's my channel.)</p>
 
-        <p><strong>Last two:</strong><br />
-          BlissOS 17 vanilla<br />
-          Project Clover 15 QPR2
-        </p>
+          <p>Since late November: BlissOS, Project Clover, PixelOS, Cherish, HsinOS. ~30 builds on GitHub, ~150 runs, 500+ hours of Actions time.</p>
 
-        <p>everything is public: <a href="https://github.com/kitsunee02/miku-blossom" target="_blank" rel="noopener noreferrer">github.com/kitsunee02/miku-blossom</a></p>
+          <p><strong>Last two:</strong><br />
+            BlissOS 17 vanilla<br />
+            Project Clover 15 QPR2
+          </p>
 
-        <p>don't flash random CI builds from there—only use the ones posted here (<a href="https://t.me/realmashes" target="_blank" rel="noopener noreferrer">t.me/realmashes</a>) or on <a href="https://relay-point.vercel.app/" target="_blank" rel="noopener noreferrer">relay-point.vercel.app</a>.</p>
+          <p>everything is public: <a href="https://github.com/kitsunee02/miku-blossom" target="_blank" rel="noopener noreferrer">github.com/kitsunee02/miku-blossom</a></p>
 
-        <p>after that I'm gone, not sure if I'll be back. thanks 💜 And thanks to Claude too for doing most of the heavy work.</p>
+          <p>don't flash random CI builds from there—only use the ones posted here (<a href="https://t.me/realmashes" target="_blank" rel="noopener noreferrer">t.me/realmashes</a>) or on <a href="https://relay-point.vercel.app/" target="_blank" rel="noopener noreferrer">relay-point.vercel.app</a>.</p>
 
-        <p>— fiyuu/kitsune</p>
+          <p>after that I'm gone, not sure if I'll be back. thanks 💜 And thanks to Claude too for doing most of the heavy work.</p>
+
+          <p>— fiyuu/kitsune</p>
+        </div>
       </div>
     </section>
   </div>
@@ -832,8 +857,8 @@
       const badge = $('presence-badge');
       if (!badge) return;
       badge.dataset.status = status;
-      badge.setAttribute('aria-label', `Current status: ${status}`);
-      $('presence-label').textContent = status === 'online' ? 'Online' : 'Offline';
+      badge.setAttribute('aria-label', status === 'online' ? 'Status: younger forever' : 'Current status: offline');
+      $('presence-label').textContent = status === 'online' ? 'younger forever' : 'Offline';
     }
 
     function escapeHtml(value) {
