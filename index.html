@@ -381,32 +381,54 @@
       transform: translateY(0) scale(1);
     }
 
-    .announcement-layout {
-      display: grid;
-      grid-template-columns: minmax(190px, 0.34fr) minmax(0, 0.66fr);
-      align-items: stretch;
+    .announcement-heading {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-height: 142px;
+      padding: 20px 62px 20px 24px;
+      border-bottom: 1px solid var(--border-color);
+      background: linear-gradient(110deg, rgba(147, 118, 184, 0.045), transparent 60%);
     }
 
     .announcement-image-wrap {
       display: flex;
+      flex: 0 0 190px;
       align-items: center;
       justify-content: center;
-      min-width: 0;
+      width: 190px;
+      height: 107px;
       overflow: hidden;
-      padding: 22px 14px;
-      border-right: 1px solid var(--border-color);
+      border: 1px solid rgba(170, 151, 198, 0.16);
+      border-radius: 11px;
       background: #08070a;
     }
 
     .announcement-image {
       display: block;
       width: 100%;
-      max-width: 250px;
-      max-height: 180px;
-      aspect-ratio: 16 / 9;
-      object-fit: contain;
+      height: 100%;
+      object-fit: cover;
       object-position: center;
-      border-radius: 10px;
+    }
+
+    .announcement-heading-copy { min-width: 0; }
+
+    .announcement-eyebrow {
+      margin-bottom: 8px;
+      color: #9d8caf;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .announcement-copy {
+      min-width: 0;
+      padding: 22px 28px 28px;
+      color: #c6c1d0;
+      font-size: 13px;
+      line-height: 1.72;
     }
 
     .announcement-close {
@@ -450,12 +472,6 @@
     }
 
     .announcement-copy p { margin: 14px 0 0; }
-    .announcement-copy .announcement-aside {
-      margin-top: 5px;
-      color: #9690a2;
-      font-size: 12px;
-      font-style: italic;
-    }
     .announcement-copy strong { color: #f0edf6; font-weight: 600; }
     .announcement-copy a {
       color: #c5b0e2;
@@ -515,16 +531,27 @@
     @media (max-width: 680px) {
       .announcement-backdrop { padding: 10px; }
       .announcement-panel { width: min(100%, 620px); max-height: calc(100dvh - 20px); border-radius: 16px; }
-      .announcement-layout { grid-template-columns: 1fr; }
-      .announcement-image-wrap {
-        justify-content: flex-start;
-        padding: 10px 54px 10px 16px;
-        border-right: 0;
-        border-bottom: 1px solid var(--border-color);
+      .announcement-heading {
+        min-height: 0;
+        gap: 13px;
+        padding: 16px 54px 16px 16px;
       }
-      .announcement-image { width: min(100%, 360px); max-height: 104px; }
-      .announcement-copy { padding: 19px 18px 24px; font-size: 13px; }
+      .announcement-image-wrap {
+        flex-basis: 126px;
+        width: 126px;
+        height: 76px;
+        border-radius: 9px;
+      }
+      .announcement-heading-copy h2 { font-size: 17px; }
+      .announcement-eyebrow { margin-bottom: 5px; font-size: 9px; }
+      .announcement-copy { padding: 18px 18px 24px; font-size: 13px; }
       .announcement-close { top: 9px; right: 9px; width: 33px; height: 33px; }
+    }
+
+    @media (max-width: 390px) {
+      .announcement-heading { gap: 10px; padding-left: 12px; }
+      .announcement-image-wrap { flex-basis: 104px; width: 104px; height: 64px; }
+      .announcement-heading-copy h2 { font-size: 15px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -764,30 +791,31 @@
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
       </button>
 
-      <div class="announcement-layout">
+      <div class="announcement-heading">
         <div class="announcement-image-wrap">
           <img class="announcement-image" src="./assets/blossom-final-stretch.webp" alt="Fiyuu's silver-haired kitsune character in warm golden light" />
         </div>
-
-        <div class="announcement-copy">
+        <div class="announcement-heading-copy">
+          <div class="announcement-eyebrow">Blossom / project update</div>
           <h2 id="blossom-message-title"><strong>Redmi 9A (blossom) — last stretch 💜</strong></h2>
-          <p class="announcement-aside">(You can ignore this, just leaving it here since it's my channel.)</p>
-
-          <p>Since late November: BlissOS, Project Clover, PixelOS, Cherish, HsinOS. ~30 builds on GitHub, ~150 runs, 500+ hours of Actions time.</p>
-
-          <p><strong>Last two:</strong><br />
-            BlissOS 17 vanilla<br />
-            Project Clover 15 QPR2
-          </p>
-
-          <p>everything is public: <a href="https://github.com/kitsunee02/miku-blossom" target="_blank" rel="noopener noreferrer">github.com/kitsunee02/miku-blossom</a></p>
-
-          <p>don't flash random CI builds from there—only use the ones posted here (<a href="https://t.me/realmashes" target="_blank" rel="noopener noreferrer">t.me/realmashes</a>) or on <a href="https://relay-point.vercel.app/" target="_blank" rel="noopener noreferrer">relay-point.vercel.app</a>.</p>
-
-          <p>after that I'm gone, not sure if I'll be back. thanks 💜 And thanks to Claude too for doing most of the heavy work.</p>
-
-          <p>— fiyuu/kitsune</p>
         </div>
+      </div>
+
+      <div class="announcement-copy">
+        <p>Since late November: BlissOS, Project Clover, PixelOS, Cherish, HsinOS. ~30 builds on GitHub, ~150 runs, 500+ hours of Actions time.</p>
+
+        <p><strong>Last two:</strong><br />
+          BlissOS 17 vanilla<br />
+          Project Clover 15 QPR2
+        </p>
+
+        <p>everything is public: <a href="https://github.com/kitsunee02/miku-blossom" target="_blank" rel="noopener noreferrer">github.com/kitsunee02/miku-blossom</a></p>
+
+        <p>don't flash random CI builds from there—only use the ones posted here (<a href="https://t.me/realmashes" target="_blank" rel="noopener noreferrer">t.me/realmashes</a>) or on <a href="https://relay-point.vercel.app/" target="_blank" rel="noopener noreferrer">relay-point.vercel.app</a>.</p>
+
+        <p>after that I'm gone, not sure if I'll be back. thanks 💜 And thanks to Claude too for doing most of the heavy work.</p>
+
+        <p>— fiyuu/kitsune</p>
       </div>
     </section>
   </div>
